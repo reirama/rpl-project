@@ -1,0 +1,8 @@
+{% extends 'mahasiswa/base.html' %} {% load static %} {% block content %}
+<section class="hero">
+  <img src="{% static 'mahasiswa/img/logo.png' %}" alt="logo" class="logo" />
+  <h2>Selamat Datang di Praktikum RPL</h2>
+  <p>Ini adalah halaman index yang dibuat menggunakan Django template.</p>
+  <a href="{% url 'daftar_mahasiswa' %}" class="btn" onclick="halo()">Mulai</a>
+</section>
+{% endblock %}

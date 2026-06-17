@@ -1,0 +1,48 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h2 align="center">Daftar Mahasiswa</h2>
+
+<div style="display:flex; justify-content:center; margin: 12px 0;">
+  <a href="{% url 'tambah_mahasiswa' %}" style="padding: 8px 14px; border: 1px solid #ccc; text-decoration:none;">
+    + Tambah Mahasiswa
+  </a>
+</div>
+
+<center>
+<table border="1">
+  <tr>
+    <th>NIM</th>
+    <th>Nama</th>
+    <th>Program Studi</th>
+    <th>Angkatan</th>
+    <th>Aksi</th>
+  </tr>
+
+  {% for mhs in mahasiswas %}
+  <tr>
+    <td>{{ mhs.nim }}</td>
+    <td>{{ mhs.nama }}</td>
+    <td>{{ mhs.programstudi }}</td>
+    <td>{{ mhs.angkatan }}</td>
+    <td>
+      <a href="{% url 'edit_mahasiswa' nim=mhs.nim %}" style="margin-right: 10px;">Edit</a>
+
+      <form method="post" action="{% url 'hapus_mahasiswa' nim=mhs.nim %}" style="display:inline;" onsubmit="return confirm('Hapus mahasiswa {{ mhs.nim }}?');">
+        {% csrf_token %}
+        <button type="submit" style="color:red; background:transparent; border:none; cursor:pointer;">Hapus</button>
+      </form>
+    </td>
+  </tr>
+
+  {% empty %}
+  <tr>
+    <td colspan="5">Belum ada data.</td>
+  </tr>
+  {% endfor %}
+</table>
+</center>
+
+{% endblock %}
